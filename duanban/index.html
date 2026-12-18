@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><title>断板反包模型</title>
+<style>
+body{font-family:-apple-system,sans-serif;margin:0;background:#eef1f6;color:#141a24;padding:16px}
+h1{font-size:22px}h2{font-size:18px;margin:20px 0 8px}
+.stop{background:#fdf3e0;color:#b97a0a;border:1px solid #f0d9a8;border-radius:12px;padding:16px;font-size:20px;font-weight:700}
+.card{background:#ffffff;border-radius:12px;padding:14px;margin:12px 0}
+.name{font-size:19px;font-weight:700}.red{color:#ff5a5a}.green{color:#3ddc84}.muted{color:#647084;font-size:14px}
+.today-pct{font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}
+details{background:#ffffff;border-radius:12px;padding:12px;margin:10px 0}summary{font-weight:700;cursor:pointer;font-size:16px}
+.bar-row{margin:12px 0}.bar-label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar{height:14px;background:#e3e8f0;border-radius:7px;position:relative;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:7px;background:#ff5a5a}
+.bar>i.ok{background:#ff5a5a}.bar>i.fail{background:#3ddc84}.orange{color:#ffb020}.bar>i.score-high{background:#ff5a5a}.bar>i.score-mid{background:#ffb020}.bar>i.score-low{background:#3ddc84}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#3c4657;margin:6px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}.tag-obs{background:#4a3a12;color:#ffb020}.stock{padding:10px 0;border-bottom:1px solid #dde3ec}.stock:last-child{border-bottom:none}.reason{color:#ffb020;font-size:14px;margin-top:4px}.pass{color:#647084;font-size:13px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.param{background:#f4f6fa;border-radius:12px;padding:12px;text-align:center}
+.param b{display:block;font-size:20px;margin-bottom:4px}.param span{color:#647084;font-size:13px}
+.range{height:10px;background:#e3e8f0;border-radius:5px;margin:8px 0 4px;position:relative;overflow:hidden}.range>i{display:block;height:100%;border-radius:5px}.range>i.ok{background:linear-gradient(90deg,#ff8a5a,#ff2d2d 55%,#c40000)}.range>i.fail{background:linear-gradient(90deg,#9be7a8,#22c55e 55%,#047857)}.range::after{content:'';position:absolute;top:0;bottom:0;left:33.3%;width:2px;background:#fff;opacity:.85}
+.range-labels{display:flex;justify-content:space-between;color:#647084;font-size:12px}
+.sent-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.sent-box{background:#f4f6fa;border-radius:12px;padding:12px 8px;text-align:center}
+.sent-box .sent-label{font-size:14px;color:#3c4657;margin-bottom:6px}
+.sent-box .sent-today{font-size:26px;font-weight:700;line-height:1.1}
+.sent-box .sent-yday{font-size:13px;color:#647084;margin-top:4px}
+.refresh-bar{position:sticky;top:0;z-index:10;background:#eef1f6;padding:8px 0 12px}
+.refresh-btn{display:inline-block;padding:7px 16px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.refresh-btn:active{opacity:.75}.refresh-btn:disabled{opacity:.6}
+.refresh-note{text-align:center;color:#647084;font-size:13px;margin-top:6px}
+
+/* 2026-12-17 晚：手机分行排版 + 红绿渐变（黄不变） */
+body{max-width:560px;margin:0 auto;line-height:1.55;padding:14px}
+h1{line-height:1.3;margin:10px 0}h2{margin:28px 0 10px;line-height:1.35}
+.card,details{padding:16px}
+.stock{padding:14px 0}
+.pass{font-size:15px;color:#3c4657;margin-top:8px;line-height:1.55}
+.line{padding:4px 0;border-bottom:1px dashed #dde3ec}
+.line:last-child{border-bottom:none}
+.reason{line-height:1.55;margin-top:8px}
+.muted{line-height:1.6}
+details p{line-height:1.65;margin:10px 0}
+.bar>i.ok,.bar>i.score-high{background:linear-gradient(90deg,#ff8a5a,#ff2d2d 55%,#c40000)}
+.bar>i.fail,.bar>i.score-low{background:linear-gradient(90deg,#9be7a8,#22c55e 55%,#047857)}
+.bar>i.score-mid{background:#ffb020}
+.scale{height:12px;border-radius:6px;background:linear-gradient(90deg,#047857,#22c55e 30%,#ffb020 50%,#ff2d2d 75%,#c40000);margin:10px 0 4px}
+.scale-labels{display:flex;justify-content:space-between;color:#647084;font-size:12px}
+.tg-btn{display:inline-block;margin-left:8px;padding:7px 16px;border-radius:999px;background:#229ed9;color:#fff;font-size:14px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
+
+/* 单行不续行·适配390px */
+*{box-sizing:border-box}
+body{padding:10px;overflow-x:hidden}
+h1{font-size:19px;white-space:nowrap}
+h2{font-size:16px;white-space:nowrap}
+.card,details{padding:12px;white-space:nowrap}
+.stop{font-size:17px;white-space:nowrap;padding:14px}
+.line,.reason,.muted,.name,.stock>b,summary,.bar-label,.legend,.range-labels,.param span,.param b,.sent-label,.sent-yday,details p,label,#simResult,.refresh-note{white-space:nowrap}
+.pass{font-size:13px}
+.line{font-size:13px}
+.reason{font-size:13px}
+.muted{font-size:12px}
+summary{font-size:13.5px}
+.name{font-size:16px}
+.stock>b{font-size:15px}
+.legend{font-size:12px}
+.bar-label{font-size:13px}
+.param b{font-size:17px}
+.param span{font-size:12px}
+.card{font-size:13px}
+details p{font-size:13px}
+
+.tabs{display:inline-flex;gap:2px;margin:8px 0 4px;background:#fff;padding:2px;border-radius:8px;border:1px solid #dde3ec}
+.tabs button{flex:none;width:56px;padding:5px 0;border:0;border-radius:6px;background:transparent;color:#647084;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs button.on{background:#2563eb;color:#fff}
+section{display:none}section.on{display:block}
+label{display:block;margin:10px 0 4px;color:#3c4657;font-size:13px;white-space:nowrap}
+input[type=range]{width:100%}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid #dde3ec;background:#fff;color:#141a24;font-size:16px}
+.sim-btn{padding:9px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+#simResult{margin-top:12px;font-weight:700;white-space:nowrap}
+
+/* 12-19 首板雷达排版 */
+body{background:#eef1f6;color:#141a24;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.refresh-bar{background:#eef1f6}
+.card,details{background:#fff;color:#141a24}
+.stop.conclusion{background:#fdf3e0;color:#7a5200;border:1px solid #f0d9a8;margin-top:10px;padding:10px 12px;font-size:16px;line-height:1.55}
+.conclusion-line{display:block;white-space:nowrap}
+.refresh-line{color:#647084;font-size:12px;padding:8px 0 4px;white-space:nowrap}
+.sent-grid{grid-template-columns:1fr 1fr}
+.sent-box{background:#fff}
+.param{background:#f4f6fa}.param span{color:#647084}
+.muted,.legend,.range-labels,.pass{color:#647084}
+.line{border-bottom-color:#dde3ec}.stock{border-bottom-color:#dde3ec}
+label{color:#3c4657}
+input,select{background:#fff;color:#141a24;border:1px solid #dde3ec}
+#space button,.sim-btn{background:#2563eb;color:#fff}
+.auction{background:linear-gradient(90deg,#22c55e,#e8ecf3 50%,#ff2d2d);overflow:visible}
+.auction-center{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#141a24;opacity:.35}
+.auction-dot{position:absolute;top:50%;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#8a94a6;border:2px solid #fff}
+.stock-note{font-size:12px;color:#647084;line-height:1.65;margin-top:8px;white-space:nowrap}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #dde3ec;display:flex;justify-content:space-around;padding-top:6px;padding-bottom:max(env(safe-area-inset-bottom,0px),6px);font-size:13px;font-weight:700;color:#3c4657;z-index:20}
+.bottom-nav button{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:8px 6px;min-height:40px}
+[id]{scroll-margin-top:16px}
+summary::marker{color:#2563eb}
+</style></head><body>
+<div class="refresh-bar"><button class="refresh-btn" id="refreshBtn" type="button">刷新</button><span class="refresh-note" id="refreshNote">12-18收盘·更新</span></div>
+<div class="tabs"><button class="on" data-t="home" type="button">首页</button><button data-t="space" type="button">空间</button></div>
+<script>
+(function(){
+ var btn=document.getElementById('refreshBtn'),note=document.getElementById('refreshNote');
+ if(new URLSearchParams(window.location.search).has('t')){note.textContent='已刷新 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}
+ btn.addEventListener('click',function(){
+  btn.disabled=true;btn.textContent='刷新中…';note.textContent='';
+  var u=new URL(window.location.href);
+  u.searchParams.set('t',Date.now().toString());
+  window.location.replace(u.toString());
+ });
+})();
+</script>
+
+<section id="home" class="on">
+<div class="refresh-line">2026-12-18周五信号·周一12-21竞价核对</div>
+<div class="stop conclusion" id="sec-conclusion"><span class="conclusion-line"><b>结论：明日观察1只</b>，二六三两项全过</span><span class="conclusion-line">候选5只另4只实体未过，周一竞价核对</span></div>
+<h2>今日家数</h2><div class="sent-grid"><div class="sent-box"><div class="sent-label">候选成交额最高</div><div class="sent-today red">44.00亿</div><div class="sent-yday">二六三·信号日</div></div><div class="sent-box"><div class="sent-label">最高连板</div><div class="sent-today red">3板</div><div class="sent-yday">国光电器·汇源通信</div></div><div class="sent-box"><div class="sent-label">成交额过门槛</div><div class="sent-today red">5只</div><div class="sent-yday">门槛10亿·候选5只</div></div><div class="sent-box"><div class="sent-label">明日观察</div><div class="sent-today red">1只</div><div class="sent-yday">实体>2%过线1只</div></div></div>
+<h2 id="sec-list">收盘候选（信号12-18）</h2>
+<div class="muted">评分满分100·成交额40+实体40+连板20<br>按评分排序·只排序不等于概率<br>不构成买入建议</div>
+<div class="card"><div class="name">1. 二六三 002467</div>
+<div class="bar-row"><div class="bar-label"><span>评分 90.0/100</span><span>收 7.73<span class="today-pct red">今日 +3.76%</span></span></div><div class="bar"><i class="score-high" style="width:90%"></i></div></div>
+2连板后断板<br>成交额44.00亿过10亿<br>明日观察·两项全过
+<div class="range"><i class="ok" style="width:100%"></i></div><div class="range-labels"><span>成交额 44.00亿</span><span>门槛 10亿</span><span>实体 +5.75%</span></div>
+<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div><div class="range auction"><span class="auction-center"></span><b class="auction-dot"></b></div><div class="range-labels"><span>低开3% 7.50</span><span>平开 7.73</span><span>高开3% 7.96</span></div><div class="muted">中间平开·右红左绿·灰点未竞价</div></div><div class="stock-note">最新行情12-18：收7.73·今日+3.76%</div><div class="stock-note">板块通信服务·龙头未查到</div><span class="muted">板块通信服务</span><br>主营未查到<br>实体<span class="red">+5.75%</span>过2%</div>
+
+<div class="card"><div class="name">2. 电科芯片 600877</div>
+<div class="bar-row"><div class="bar-label"><span>评分 54.5/100</span><span>收 14.16<span class="today-pct red">今日 +3.36%</span></span></div><div class="bar"><i class="score-mid" style="width:54%"></i></div></div>
+3连板后断板<br>成交额22.07亿过10亿<br>未入选·实体未过2%
+<div class="range"><i class="ok" style="width:74%"></i></div><div class="range-labels"><span>成交额 22.07亿</span><span>门槛 10亿</span><span>实体 -0.98%</span></div>
+<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div><div class="range auction"><span class="auction-center"></span><b class="auction-dot"></b></div><div class="range-labels"><span>低开3% 13.74</span><span>平开 14.16</span><span>高开3% 14.58</span></div><div class="muted">中间平开·右红左绿·灰点未竞价</div></div><div class="stock-note">最新行情12-18：收14.16·今日+3.36%</div><div class="stock-note">板块半导体·龙头未查到</div><span class="muted">板块半导体</span><br>主营未查到<br>实体<span class="green">-0.98%</span>未过2%</div>
+
+<div class="card"><div class="name">3. 首开股份 600376</div>
+<div class="bar-row"><div class="bar-label"><span>评分 50.0/100</span><span>收 3.72<span class="today-pct red">今日 +6.59%</span></span></div><div class="bar"><i class="score-mid" style="width:50%"></i></div></div>
+4连板后断板<br>成交额19.12亿过10亿<br>未入选·实体未过2%
+<div class="range"><i class="ok" style="width:64%"></i></div><div class="range-labels"><span>成交额 19.12亿</span><span>门槛 10亿</span><span>实体 -2.11%</span></div>
+<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div><div class="range auction"><span class="auction-center"></span><b class="auction-dot"></b></div><div class="range-labels"><span>低开3% 3.61</span><span>平开 3.72</span><span>高开3% 3.83</span></div><div class="muted">中间平开·右红左绿·灰点未竞价</div></div><div class="stock-note">最新行情12-18：收3.72·今日+6.59%</div><div class="stock-note">板块房地产开发·龙头未查到</div><span class="muted">板块房地产开发</span><br>主营未查到<br>实体<span class="green">-2.11%</span>未过2%</div>
+
+<div class="card"><div class="name">4. 鸣志电器 603728</div>
+<div class="bar-row"><div class="bar-label"><span>评分 35.2/100</span><span>收 62.64<span class="today-pct green">今日 -5.80%</span></span></div><div class="bar"><i class="score-low" style="width:35%"></i></div></div>
+2连板后断板<br>成交额18.92亿过10亿<br>未入选·实体未过2%
+<div class="range"><i class="ok" style="width:63%"></i></div><div class="range-labels"><span>成交额 18.92亿</span><span>门槛 10亿</span><span>实体 -5.09%</span></div>
+<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div><div class="range auction"><span class="auction-center"></span><b class="auction-dot"></b></div><div class="range-labels"><span>低开3% 60.76</span><span>平开 62.64</span><span>高开3% 64.52</span></div><div class="muted">中间平开·右红左绿·灰点未竞价</div></div><div class="stock-note">最新行情12-18：收62.64·今日-5.80%</div><div class="stock-note">板块电机Ⅱ·龙头未查到</div><span class="muted">板块电机Ⅱ</span><br>主营未查到<br>实体<span class="green">-5.09%</span>未过2%</div>
+
+<div class="card"><div class="name">5. 千里科技 601777</div>
+<div class="bar-row"><div class="bar-label"><span>评分 27.2/100</span><span>收 7.24<span class="today-pct green">今日 -2.95%</span></span></div><div class="bar"><i class="score-low" style="width:27%"></i></div></div>
+2连板后断板<br>成交额12.88亿过10亿<br>未入选·实体未过2%
+<div class="range"><i class="ok" style="width:43%"></i></div><div class="range-labels"><span>成交额 12.88亿</span><span>门槛 10亿</span><span>实体 -9.61%</span></div>
+<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div><div class="range auction"><span class="auction-center"></span><b class="auction-dot"></b></div><div class="range-labels"><span>低开3% 7.02</span><span>平开 7.24</span><span>高开3% 7.46</span></div><div class="muted">中间平开·右红左绿·灰点未竞价</div></div><div class="stock-note">最新行情12-18：收7.24·今日-2.95%</div><div class="stock-note">板块乘用车·龙头未查到</div><span class="muted">板块乘用车</span><br>主营乘用车·摩托车制造<br>含新能源汽车·智能驾驶<br>实体<span class="green">-9.61%</span>未过2%</div>
+
+<div class="card"><b>昨日信号今日结果（12-18收盘）</b><br>信号12-17·观察0只未买入<br>广宇集团收2.63 <span class="green">-2.23%</span><br>兆威机电收101.84 <span class="green">-6.57%</span><br>铁流股份收24.73 <span class="green">-4.96%</span></div>
+
+
+<div class="muted" style="text-align:center;margin:18px 0">截至12-18收盘·不构成买入建议</div>
+</section>
+
+<section id="space">
+<h2 id="sec-backtest">回测数据</h2>
+<div class="card"><b>自有回测</b><div class="muted">腾讯日K复刻·A方案10亿+实体2%</div>
+<div class="bar-row"><div class="bar-label"><span>2026年306笔·胜率53.59%</span><span class="red" style="font-weight:700">平均+0.718%</span></div><div class="bar"><i class="ok" style="width:54%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>2025年239笔·胜率45.61%</span><span class="red" style="font-weight:700">平均+0.141%</span></div><div class="bar"><i class="ok" style="width:46%"></i></div></div>
+<div class="line">2026中位+0.487%</div><div class="line">2025中位-1.242%</div><div class="line">2024-2026共662笔</div><div class="line">胜率48.19%·平均+0.080%</div><div class="line">基准2026年1910笔</div><div class="line">胜率47.96%·平均+0.204%</div><div class="line">筛选后好于基准</div>
+<div class="muted" style="margin-top:10px">成交额/均价为日K近似<br>不保证收益·不构成投资建议</div>
+<div style="margin-top:16px"><b>实盘累计</b><div class="muted">与回测分开·不混算</div>
+<div class="line">暂无达标股已完成交易</div><div class="line">仅观察不进实盘累计</div><div class="line">有达标交易后逐日增加</div></div></div>
+<h2>历史复盘</h2>
+<div class="card"><div class="muted">只放达标可买入的·逐日累积</div>
+<div class="line">暂无符合条件的记录</div><div class="line">买入日竞价开盘买</div><div class="line">次日均价卖·扣成本0.3%</div><div class="line">有达标记录后逐日增加</div></div>
+<details><summary>观察记录（至12-18收盘）</summary><div class="card muted">纯文字·一行一项<br>模拟收益为卖出时收益<br>至12-18涨幅不是收益<br>点批次展开/折叠</div><details><summary>最近信号（12月）</summary>
+<div class="stock"><b>华映科技 000536</b><div class="pass"><div class="line">信号12-08·买入日12-09</div><div class="line">竞价-6.46%·收盘-10.02%</div><div class="line">模拟收益<span class="green">-9.47%</span></div><div class="line">卖出日12-10均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-32.52%</span></div></div></div>
+<div class="stock"><b>格尔软件 603232</b><div class="pass"><div class="line">信号12-08·买入日12-09</div><div class="line">竞价-4.99%·收盘+5.67%</div><div class="line">模拟收益<span class="red">+9.51%</span></div><div class="line">卖出日12-10均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-4.30%</span></div></div></div>
+<div class="stock"><b>大唐电信 600198</b><div class="pass"><div class="line">信号12-07·买入日12-08</div><div class="line">竞价-8.03%·收盘-9.95%</div><div class="line">模拟收益<span class="red">+0.16%</span></div><div class="line">卖出日12-09均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-14.51%</span></div></div></div>
+<div class="stock"><b>荣联科技 002642</b><div class="pass"><div class="line">信号12-04·买入日12-07</div><div class="line">竞价-3.70%·收盘-2.32%</div><div class="line">模拟收益<span class="green">-5.33%</span></div><div class="line">卖出日12-08均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-19.46%</span></div></div></div>
+<div class="stock"><b>常山北明 000158</b><div class="pass"><div class="line">信号12-04·买入日12-07</div><div class="line">竞价-3.02%·收盘-1.94%</div><div class="line">模拟收益<span class="red">+2.44%</span></div><div class="line">卖出日12-08均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-23.11%</span></div></div></div>
+<div class="stock"><b>深圳华强 000062</b><div class="pass"><div class="line">信号12-04·买入日12-07</div><div class="line">竞价+1.54%·收盘+10.01%</div><div class="line">模拟收益<span class="red">+2.90%</span></div><div class="line">卖出日12-08均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-18.22%</span></div></div></div>
+<div class="stock"><b>拓维信息 002261</b><div class="pass"><div class="line">信号12-03·买入日12-04</div><div class="line">竞价-1.36%·收盘+4.79%</div><div class="line">模拟收益<span class="red">+5.85%</span></div><div class="line">卖出日12-07均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-17.00%</span></div></div></div>
+<div class="stock"><b>天创股份 603608</b><div class="pass"><div class="line">信号12-03·买入日12-04</div><div class="line">竞价-0.85%·收盘-7.39%</div><div class="line">模拟收益<span class="green">-11.72%</span></div><div class="line">卖出日12-07均价卖</div><div class="line">至12-18收盘涨幅<span class="red">+6.78%</span></div></div></div></details></details>
+<h2>更多</h2>
+<details id="sec-params"><summary>选股参数</summary>
+<div class="grid">
+<div class="param"><b>2连板+</b><span>断板前连板</span></div>
+<div class="param"><b>成交额≥10亿</b><span>断板日成交额</span></div>
+<div class="param"><b>实体&gt;2%</b><span>收盘相对开盘</span></div>
+<div class="param"><b>开盘买</b><span>买入日信号次日</span></div>
+<div class="param"><b>均价卖</b><span>买入次日模拟</span></div>
+<div class="param"><b>成本0.3%</b><span>费用滑点</span></div>
+<div class="param"><b>最多3只</b><span>每日买入上限</span></div>
+<div class="param"><b style="font-size:14px">最高连板3板</b><span>国光电器·汇源通信</span></div>
+</div>
+<div class="card">
+<div class="line">入选：2连板+后断板</div>
+<div class="line">入选：成交额≥10亿</div>
+<div class="line">入选：实体涨幅&gt;2%</div>
+<div class="line">评分：成交额40分·30亿封顶</div>
+<div class="line">评分：实体40分·-3%~+5%</div>
+<div class="line">评分：连板20分·4板封顶</div>
+<div class="line">排序：按评分高到低</div>
+<div class="line">买入点：信号次日开盘</div>
+<div class="line">卖出：买入次日均价模拟</div>
+<div class="line">成本：0.3%费用滑点</div>
+<div class="line">上限：每日最多3只</div>
+</div>
+
+<h2>条件模拟</h2>
+<div class="card">
+<p class="muted">改参数只模拟·不改正式参数</p>
+<label>连板数下限 <b id="vStreak">2</b>板</label><input type="range" id="streak" min="1" max="5" step="1" value="2">
+<label>成交额下限 <b id="vAmt">10</b>亿</label><input type="range" id="amt" min="1" max="40" step="1" value="10">
+<label>实体涨幅下限 <b id="vEnt">2</b>%</label><input type="range" id="ent" min="-2" max="8" step="0.5" value="2">
+<label>竞价区间下限 <b id="vLo">-3</b>%</label><input type="range" id="lo" min="-8" max="0" step="0.5" value="-3">
+<label>竞价区间上限 <b id="vHi">3</b>%</label><input type="range" id="hi" min="0" max="8" step="0.5" value="3">
+<label>每日最多买入 <b id="vTop">3</b>只</label><input type="range" id="top" min="1" max="10" step="1" value="3">
+<label>卖出方式</label><select id="sell"><option>买入次日均价卖</option><option>买入次日收盘卖</option><option>持有2日均价卖</option></select>
+<p><button class="sim-btn" type="button" onclick="sim()">模拟判断</button></p>
+<div id="simResult">当前为A方案默认参数</div>
+<div class="muted">正式参数变更需回测确认</div>
+</div>
+
+<h2>选股参数</h2>
+<div class="grid">
+<div class="param"><b>2连板+</b><span>断板前连板数</span></div>
+<div class="param"><b>成交额≥10亿</b><span>断板日成交额</span></div>
+<div class="param"><b>实体&gt;2%</b><span>收盘相对开盘</span></div>
+<div class="param"><b>开盘买</b><span>买入日信号次日</span></div>
+<div class="param"><b>均价卖</b><span>买入次日均价模拟</span></div>
+<div class="param"><b>成本0.3%</b><span>费用滑点估算</span></div>
+</div>
+<div class="card muted">评分满分100·成交额40+实体40+连板20<br>评分只排序·不等于概率<br>不构成买入建议<br>收盘更新·买入日确认</div>
+
+</details>
+<details><summary>分数怎么算（满分100分）</summary><div class="line">成交额40分·30亿封顶</div><div class="line">实体40分·-3%~+5%</div><div class="line">连板20分·4板封顶</div><div class="line">红≥75·黄50~74.9·绿<50</div><div class="line">按评分高到低排序</div><div class="line">分数只排序·不等于概率</div></details>
+<details><summary>成交额与门槛详情（12-18收盘）</summary>
+<div class="sent-grid">
+<div class="sent-box"><div class="sent-label">最高连板</div><div class="sent-today red">3板</div><div class="sent-yday">国光电器·汇源通信</div></div>
+<div class="sent-box"><div class="sent-label">候选成交额最高</div><div class="sent-today red">44.00亿</div><div class="sent-yday">二六三·信号日</div></div>
+<div class="sent-box"><div class="sent-label">涨停池成交额</div><div class="sent-today red">308.0亿</div><div class="sent-yday">昨日 284.4亿</div></div>
+<div class="sent-box"><div class="sent-label">成交额门槛</div><div class="sent-today red">10亿</div><div class="sent-yday">过线 5只</div></div>
+<div class="sent-box"><div class="sent-label">实体门槛</div><div class="sent-today green">&gt;2%</div><div class="sent-yday">过线 1只</div></div>
+<div class="sent-box"><div class="sent-label">明日观察</div><div class="sent-today red">1只</div><div class="sent-yday">候选 5只</div></div>
+</div>
+<div class="muted">最高连板3板<br>国光电器·汇源通信<br>今日涨停50家</div>
+
+<h2>入选门槛</h2>
+<div class="card"><div class="line">最高连板 <b class="red">3板</b></div><div class="line">国光电器·汇源通信</div></div>
+<div class="card">
+<div class="bar-row"><div class="bar-label"><span>成交额≥10亿</span><span><b class="red">5只</b> / 候选 5只</span></div><div class="bar"><i class="ok" style="width:100%"></i></div><div class="muted">5只全部过线</div></div>
+<div class="bar-row"><div class="bar-label"><span>实体涨幅&gt;2%</span><span><b class="green">1只</b> / 候选 5只</span></div><div class="bar"><i class="fail" style="width:20%"></i></div><div class="muted">二六三过线·另4只未过</div></div>
+<div class="muted">两门槛须同一只全过<br>二六三全过→观察1只</div><div class="scale"></div><div class="scale-labels"><span>差·越绿</span><span>中·黄不变</span><span>好·越红</span></div>
+</div>
+
+<div class="card"><b>昨日信号今日结果（12-18收盘）</b><br>信号12-17·观察0只未买入<br>广宇集团收2.63 <span class="green">-2.23%</span><br>兆威机电收101.84 <span class="green">-6.57%</span><br>铁流股份收24.73 <span class="green">-4.96%</span></div></details>
+<details><summary>单因子验证（2025-2026）</summary>
+<div class="line">成交额≥10亿·2252笔</div>
+<div class="line">胜率48.36%·平均<span class="red">+0.299%</span></div>
+<div class="line">实体&gt;2%·757笔</div>
+<div class="line">胜率49.01%·平均<span class="red">+0.408%</span></div>
+<div class="line">断板日涨1%~6%·874笔</div>
+<div class="line">胜率47.71%·平均+0.177%</div>
+<div class="line">恰好2板·2477笔</div>
+<div class="line">胜率47.03%·平均+0.217%</div>
+<div class="line">3板以上·1217笔</div>
+<div class="line">胜率43.30%·平均<span class="green">-0.288%</span></div>
+</details><details><summary>开源原模型结果</summary>
+<div class="line">A方案268笔·胜率53.73%</div>
+<div class="line">平均+0.98%·样本内</div>
+<div class="line">2025样本外胜率44%~46%</div>
+<div class="line">平均+0.15%~+0.43%</div></details>
+<details><summary>特征注释 / 更新日志</summary>
+<div class="line">断板：连板后未再涨停</div>
+<div class="line">反包：断板后博再涨</div>
+<div class="line">实体：收盘相对开盘涨幅</div><div class="line">今日涨幅：收盘相对昨收</div>
+<div class="line">买入点：信号次日开盘</div>
+<div class="line">均价卖：次日均价模拟</div>
+<div class="line">因子：一条选股条件</div>
+<div class="line">样本外：未参与定参验证</div>
+<div class="line">更新日志：</div><div class="line">12-19按首板雷达排版重排</div><div class="line">12-18成交额条过门槛变红修复</div><div class="line">12-18收盘价旁加今日涨幅小字</div>
+<div class="line">12-18收盘次日观察1只二六三</div><div class="line">12-18评分口径写明封顶</div><div class="line">12-18竞价核对·观察0只不买</div><div class="line">12-17建模型初版</div>
+<div class="line">参考开源quantjuzi/reversal</div>
+<div class="line">自有腾讯日K复刻回测</div>
+<div class="line">12-17晚合体原版排版</div>
+<div class="line">首页/空间两页·单行不续行</div>
+<div class="line">12-17晚评分排序满分100</div>
+<div class="line">指标改成交额·最高连板</div>
+<div class="line">历史写买入日·模拟收益</div>
+<div class="line">12-17晚95%同首板页面</div>
+<div class="line">数据限制：</div>
+<div class="line">成交额为日K近似估算</div>
+<div class="line">均价为四价均值近似</div>
+<div class="line">人工题材判断未纳入</div>
+<div class="line">原始行情缺失写未查到</div>
+</details>
+<details><summary>选股流程</summary>
+<div class="card">
+<div class="line">1.收盘找2连板后断板</div>
+<div class="line">2.核成交额≥10亿</div>
+<div class="line">3.核实体涨幅&gt;2%</div>
+<div class="line">4.买入日开盘买入</div>
+<div class="line">5.买入次日均价模拟卖</div>
+</div>
+
+</details>
+<details><summary>术语注释</summary><p>断板=连板后未再涨停；<br>反包=断板后博再涨；<br>实体=收盘相对开盘；<br>买入点=信号次日开盘；<br>因子=一条选股条件。</p></details>
+</section>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');
+ document.querySelectorAll('section').forEach(function(s){s.classList.remove('on')});
+ document.getElementById(b.dataset.t).classList.add('on');
+ window.scrollTo(0,0);
+}});
+var map=[['streak','vStreak'],['amt','vAmt'],['ent','vEnt'],['lo','vLo'],['hi','vHi'],['top','vTop']];
+function upd(){map.forEach(function(p){document.getElementById(p[1]).textContent=document.getElementById(p[0]).value});}
+map.forEach(function(p){document.getElementById(p[0]).oninput=upd});
+function sim(){
+ upd();
+ var el=document.getElementById('simResult');
+ el.innerHTML='模拟：'+document.getElementById('streak').value+'板+'+document.getElementById('amt').value+'亿+实体'+document.getElementById('ent').value+'%';
+}
+</script>
+<script>
+/* 红绿渐变：越好越红，越差越绿，黄色不变 */
+document.querySelectorAll('span.red,span.green,b.red,b.green,div.red,div.green').forEach(function(el){
+ var m=el.textContent.match(/([+-]?\d+(?:\.\d+)?)%/); if(!m) return;
+ var v=parseFloat(m[1]);
+ var c=v>=8?'#ff1a1a':v>=4?'#ff3b30':v>=1?'#ff6b5a':v>0?'#ff8a7a':v<=-8?'#00a651':v<=-4?'#22c55e':v<=-1?'#4ade80':'#86efac';
+ el.style.color=c; el.style.fontWeight='700';
+});
+</script><div class="muted" style="text-align:center;margin:18px 0 70px">截至2026-12-18收盘·不构成买入建议</div>
+<nav style="position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid #dde3ec;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-weight:700;color:#3c4657"><span>今日结论</span><span>历史复盘</span><span>参数速览</span><span>注释日志</span></nav>
+<nav class="bottom-nav">
+<button type="button" data-go="home:sec-conclusion">今日结论</button>
+<button type="button" data-go="home:sec-list">今日名单</button>
+<button type="button" data-go="space:sec-params">参数</button>
+<button type="button" data-go="space:sec-backtest">回测</button>
+</nav>
+<script>
+/* 12-19 结论两行自适应 + 底部导航跳转展开 */
+function fitConclusion(){document.querySelectorAll('.stop.conclusion').forEach(function(box){
+ var lines=box.querySelectorAll('.conclusion-line'); if(lines.length<2||!box.clientWidth)return;
+ var size=16; box.style.fontSize=size+'px';
+ while(size>8&&(lines[0].scrollWidth>lines[0].clientWidth||lines[1].scrollWidth>lines[1].clientWidth)){size-=0.25;box.style.fontSize=size+'px';}
+});}
+fitConclusion(); window.addEventListener('resize',fitConclusion);
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
+ var p=b.getAttribute('data-go').split(':');
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.t===p[0])});
+ document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===p[0])});
+ requestAnimationFrame(function(){var el=document.getElementById(p[1]);
+  if(el&&el.tagName==='DETAILS')el.open=true;
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'}); fitConclusion();});
+};});
+</script>
+</body></html>
