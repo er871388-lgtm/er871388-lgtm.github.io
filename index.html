@@ -150,10 +150,11 @@ summary::marker{color:#2563eb}
 </section>
 <section id="shouban-space">
 <h2 id="shouban-sec-backtest">回测数据</h2>
-<div class="card"><b>样本外回测</b><div class="muted">首板次日晋级v3·样本外验证</div>
-<div class="bar-row"><div class="bar-label"><span>样本外234笔·胜率33.3%</span><span class="red" style="font-weight:700">平均+2.04%</span></div><div class="bar"><i class="ok" style="width:33%"></i></div></div>
-<div class="line">中位数-3.3%·胜率33.3%</div><div class="line">晋级率17.5%·靠少数连板</div><div class="line">第4天卖最好·日均+3.08%</div><div class="line">Top3等权优于只买Top1</div><div class="line">模型已到平台期</div>
-<div class="muted" style="margin-top:10px">回测口径·不保证收益<br>不构成投资建议</div>
+<div class="card"><!--BT2016_START--><b>2016-2026回测</b><div class="muted">最新口径·逐年滚动验证</div>
+<div class="bar-row"><div class="bar-label"><span>443笔·胜率26.4%</span><span class="red" style="font-weight:700">平均+0.44%</span></div><div class="bar"><i class="ok" style="width:26%"></i></div></div>
+<div class="line">累计<span class="red">+54.73%</span>·信号日等权复利</div>
+<div class="line">2016 21笔·胜33.3%·均+0.89%</div><div class="line">中-3.30%·累+5.48%·撤-9.58%·晋9.5%</div><div class="line">2017 0笔·门槛未达</div><div class="line">2018 3笔·胜0.0%·均-3.30%</div><div class="line">中-3.30%·累-3.30%·撤-3.30%·晋0.0%</div><div class="line">2019 29笔·胜24.1%·均+0.12%</div><div class="line">中-3.30%·累-2.69%·撤-6.99%·晋17.2%</div><div class="line">2020 54笔·胜29.6%·均+0.49%</div><div class="line">中-3.30%·累+7.63%·撤-9.58%·晋14.8%</div><div class="line">2021 30笔·胜23.3%·均-0.17%</div><div class="line">中-3.30%·累-2.44%·撤-6.98%·晋10.0%</div><div class="line">2022 75笔·胜26.7%·均+0.00%</div><div class="line">中-3.30%·累-2.27%·撤-19.04%·晋12.0%</div><div class="line">2023 0笔·门槛未达</div><div class="line">2024 102笔·胜27.5%·均+1.46%</div><div class="line">中-3.30%·累+51.94%·撤-26.45%·晋15.7%</div><div class="line">2025 27笔·胜22.2%·均+0.21%</div><div class="line">中-3.30%·累+1.06%·撤-11.04%·晋11.1%</div><div class="line">2026 102笔·胜25.5%·均+0.06%</div><div class="line">中-3.30%·累-1.08%·撤-26.51%·晋12.8%</div>
+<div class="muted" style="margin-top:10px">幸存者偏差：现行主板池<br>退市股缺失·早期偏乐观<br>累计未建模资金占用<br>回测不保证收益·非投资建议</div><!--BT2016_END-->
 <div style="margin-top:16px"><b>实盘累计</b><div class="muted">与回测分开·不混算</div>
 <div class="line">暂无达标股已完成交易</div><div class="line">仅观察不进实盘累计</div><div class="line">有达标交易后逐日增加</div></div></div>
 <h2>历史复盘</h2>
@@ -177,6 +178,7 @@ summary::marker{color:#2563eb}
 <div class="stock"><b>东瑞股份 001201</b><div class="pass"><div class="line">竞价22.90（+2.78%）</div><div class="line">最新12-18 <span class="green">-1.37%</span></div><div class="line">累计<span class="green">-8.56%</span></div><div class="line">T+1高<span class="red">+0.44%</span>/收<span class="green">-12.45%</span></div><div class="line">T+2高<span class="red">+0.44%</span>/收<span class="green">-12.10%</span></div><div class="line">T+3高<span class="red">+0.44%</span>/收<span class="green">-7.29%</span></div><div class="line">T+4高<span class="red">+0.44%</span>/收<span class="green">-8.56%</span></div></div><div class="reason">仅观察：停做·竞价合规</div></div>
 </details></details>
 <h2>更多</h2>
+<details><summary>旧回测口径（保留）</summary><div class="line">旧口径：样本外234笔</div><div class="line">胜率33.3%·平均+2.04%</div><div class="line">中位数-3.3%·晋级率17.5%</div></details>
 <details id="shouban-sec-params"><summary>选股参数</summary>
 <div class="grid">
 <div class="param"><b>Top3 等权</b><span>合规都买</span></div><div class="param"><b>-2% ~ +6%</b><span>竞价区间</span></div><div class="param"><b>第 4 天卖</b><span>买入后持有</span></div><div class="param"><b>-3%</b><span>止损，无止盈</span></div><div class="param"><b>涨停 ≥80</b><span>情绪门槛一</span></div><div class="param"><b>1进2 ≥15%</b><span>情绪门槛二</span></div><div class="param"><b>20日涨幅 ≤20%</b><span>硬过滤</span></div><div class="param"><b style="font-size:14px">量比≤2.5·股价≤50</b><span>硬过滤</span></div>
@@ -245,7 +247,7 @@ summary::marker{color:#2563eb}
 <div class="line">今日涨停家数·昨日晋级率</div>
 <div class="line">昨日溢价·指数在20均上</div>
 <div class="line">（重复或已被门槛过滤）</div>
-<div class="line">更新日志：</div><div class="line">12-19合并页·雷达排版·底部导航</div><div class="line">12-19按首板雷达排版重排</div>
+<div class="line">更新日志：</div><div class="line">12-19合并页·雷达排版·底部导航</div><div class="line">12-19回测更新2016-2026</div><div class="line">12-19按首板雷达排版重排</div>
 <div class="line">12-14模型定版</div>
 <div class="line">12-15等权·第4天卖·情绪四行</div>
 <div class="line">12-16主营板块</div>
@@ -308,11 +310,11 @@ summary::marker{color:#2563eb}
 </section>
 <section id="duanban-space">
 <h2 id="duanban-sec-backtest">回测数据</h2>
-<div class="card"><b>自有回测</b><div class="muted">腾讯日K复刻·A方案10亿+实体2%</div>
-<div class="bar-row"><div class="bar-label"><span>2026年306笔·胜率53.59%</span><span class="red" style="font-weight:700">平均+0.718%</span></div><div class="bar"><i class="ok" style="width:54%"></i></div></div>
-<div class="bar-row"><div class="bar-label"><span>2025年239笔·胜率45.61%</span><span class="red" style="font-weight:700">平均+0.141%</span></div><div class="bar"><i class="ok" style="width:46%"></i></div></div>
-<div class="line">2026中位+0.487%</div><div class="line">2025中位-1.242%</div><div class="line">2024-2026共662笔</div><div class="line">胜率48.19%·平均+0.080%</div><div class="line">基准2026年1910笔</div><div class="line">胜率47.96%·平均+0.204%</div><div class="line">筛选后好于基准</div>
-<div class="muted" style="margin-top:10px">成交额/均价为日K近似<br>不保证收益·不构成投资建议</div>
+<div class="card"><!--BT2016_START--><b>2016-2026回测</b><div class="muted">最新口径·逐年滚动验证</div>
+<div class="bar-row"><div class="bar-label"><span>1216笔·胜率46.5%</span><span class="red" style="font-weight:700">平均+0.12%</span></div><div class="bar"><i class="ok" style="width:47%"></i></div></div>
+<div class="line">累计<span class="green">-32.27%</span>·信号日等权复利</div>
+<div class="line">2016 35笔·胜45.7%·均+1.48%</div><div class="line">中-1.55%·累+78.54%·撤-27.10%</div><div class="line">2017 49笔·胜42.9%·均+0.29%</div><div class="line">中-1.89%·累-24.19%·撤-42.15%</div><div class="line">2018 15笔·胜66.7%·均+1.31%</div><div class="line">中+1.72%·累+14.83%·撤-15.20%</div><div class="line">2019 68笔·胜39.7%·均-0.49%</div><div class="line">中-1.69%·累-26.98%·撤-51.46%</div><div class="line">2020 89笔·胜42.7%·均+0.06%</div><div class="line">中-0.86%·累-11.95%·撤-54.18%</div><div class="line">2021 107笔·胜43.9%·均+0.32%</div><div class="line">中-0.72%·累+30.49%·撤-36.98%</div><div class="line">2022 113笔·胜41.6%·均-0.40%</div><div class="line">中-1.86%·累-27.09%·撤-57.29%</div><div class="line">2023 81笔·胜50.6%·均+0.64%</div><div class="line">中+0.13%·累+13.41%·撤-41.70%</div><div class="line">2024 116笔·胜40.5%·均-1.44%</div><div class="line">中-2.06%·累-42.02%·撤-57.61%</div><div class="line">2025 235笔·胜46.4%·均+0.12%</div><div class="line">中-0.85%·累+1.25%·撤-53.31%</div><div class="line">2026 308笔·胜52.9%·均+0.61%</div><div class="line">中+0.42%·累+7.00%·撤-58.77%</div>
+<div class="muted" style="margin-top:10px">幸存者偏差：现行主板池<br>退市股缺失·早期偏乐观<br>累计未建模资金占用<br>回测不保证收益·非投资建议</div><!--BT2016_END-->
 <div style="margin-top:16px"><b>实盘累计</b><div class="muted">与回测分开·不混算</div>
 <div class="line">暂无达标股已完成交易</div><div class="line">仅观察不进实盘累计</div><div class="line">有达标交易后逐日增加</div></div></div>
 <h2>历史复盘</h2>
@@ -328,6 +330,7 @@ summary::marker{color:#2563eb}
 <div class="stock"><b>拓维信息 002261</b><div class="pass"><div class="line">信号12-03·买入日12-04</div><div class="line">竞价-1.36%·收盘+4.79%</div><div class="line">模拟收益<span class="red">+5.85%</span></div><div class="line">卖出日12-07均价卖</div><div class="line">至12-18收盘涨幅<span class="green">-17.00%</span></div></div></div>
 <div class="stock"><b>天创股份 603608</b><div class="pass"><div class="line">信号12-03·买入日12-04</div><div class="line">竞价-0.85%·收盘-7.39%</div><div class="line">模拟收益<span class="green">-11.72%</span></div><div class="line">卖出日12-07均价卖</div><div class="line">至12-18收盘涨幅<span class="red">+6.78%</span></div></div></div></details></details>
 <h2>更多</h2>
+<details><summary>旧回测口径（保留）</summary><div class="line">旧口径：2026年306笔</div><div class="line">胜率53.59%·平均+0.718%</div><div class="line">2025年239笔·胜率45.61%</div><div class="line">平均+0.141%</div></details>
 <details id="duanban-sec-params"><summary>选股参数</summary>
 <div class="grid">
 <div class="param"><b>2连板+</b><span>断板前连板</span></div>
@@ -425,7 +428,7 @@ summary::marker{color:#2563eb}
 <div class="line">均价卖：次日均价模拟</div>
 <div class="line">因子：一条选股条件</div>
 <div class="line">样本外：未参与定参验证</div>
-<div class="line">更新日志：</div><div class="line">12-19合并页·雷达排版·底部导航</div><div class="line">12-19按首板雷达排版重排</div><div class="line">12-18成交额条过门槛变红修复</div><div class="line">12-18收盘价旁加今日涨幅小字</div>
+<div class="line">更新日志：</div><div class="line">12-19合并页·雷达排版·底部导航</div><div class="line">12-19回测更新2016-2026</div><div class="line">12-19按首板雷达排版重排</div><div class="line">12-18成交额条过门槛变红修复</div><div class="line">12-18收盘价旁加今日涨幅小字</div>
 <div class="line">12-18收盘次日观察1只二六三</div><div class="line">12-18评分口径写明封顶</div><div class="line">12-18竞价核对·观察0只不买</div><div class="line">12-17建模型初版</div>
 <div class="line">参考开源quantjuzi/reversal</div>
 <div class="line">自有腾讯日K复刻回测</div>
