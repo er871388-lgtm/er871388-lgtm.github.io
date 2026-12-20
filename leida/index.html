@@ -27,15 +27,15 @@ summary::marker{color:#2563eb}
 .bar-row{margin:12px 0}
 .bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}
 .bar{height:14px;background:#e3e8f0;border-radius:7px;overflow:hidden;display:flex}
-.bar>i{display:block;border-radius:7px}
+.bar>i{display:block}
 .range{height:10px;background:#e8ecf3;border-radius:5px;margin:8px 0 4px;position:relative;overflow:hidden;display:flex;align-items:stretch}
 .range .seg-left{flex:50}
-.range .seg-mid{flex:37.5;background:rgba(255,90,90,.18)}
-.range .seg-right{flex:12.5}
+.range .seg-mid{flex:15;background:rgba(255,90,90,.18)}
+.range .seg-right{flex:35}
 .auction-cap{flex:0 0 2px;background:#ff5a5a}
 .auction-center{position:absolute;top:0;bottom:0;left:0;right:0;width:2px;margin:0 auto;background:#141a24;opacity:.35}
 .auction-dot{position:absolute;top:0;bottom:0;left:0;right:0;width:10px;height:10px;margin:auto;border-radius:5px;background:#8a94a6}
-.range-labels{display:flex;justify-content:space-between;color:#647084;font-size:12px;gap:8px}
+.range-labels{display:flex;justify-content:space-between;color:#647084;font-size:12px;gap:8px;flex-wrap:wrap}
 .stock-note{font-size:12px;color:#647084;line-height:1.65;margin-top:8px}
 .stock-tail{margin-top:10px;padding-top:8px;border-top:1px dashed #dde3ec;font-size:12.5px;line-height:1.7}
 .line{padding:4px 0;border-bottom:1px dashed #dde3ec;font-size:13px}
@@ -62,19 +62,21 @@ summary::marker{color:#2563eb}
 <body>
 <div class="tpl">
 <div class="top-row"><div class="refresh-line">2026-12-18周五收盘按V8.6重选·周一2026-12-21 9:26竞价定选</div><button class="refresh-btn" type="button" onclick="location.reload()">刷新</button></div>
+<div class="muted">生成2026-12-20 23:32·V8.6统一口径版·竞价未开始</div>
 <div class="tabs"><button id="tab-home" class="on" type="button">App</button><button id="tab-model" type="button">模型</button></div>
+<noscript><div class="card">名单区需要开启脚本才能显示·结论：可买入0只·仅观察3只·不值得买·周一不操作</div></noscript>
 
 <section id="page-home">
-<div class="stop conclusion" id="sec-conclusion"><span class="conclusion-line"><b>结论：可买入0只·仅观察3只，热度未达标</b></span><span class="conclusion-line">周一不强行买入·不值得买，相近3只仅观察不操作，竞价平开到高开0.3个点以内也只是观察，低开不买</span></div>
+<div class="stop conclusion" id="sec-conclusion"><span class="conclusion-line"><b>结论：可买入0只·仅观察3只，热度未达标</b></span><span class="conclusion-line">周一不操作·不值得买·仅观察不升级</span></div>
 <h2>今日家数</h2>
 <div class="sent-grid">
 <div class="sent-box"><div class="sent-label">全市场涨停</div><div class="sent-today green">50家</div><div class="sent-yday">非ST·只作参考不拦截</div></div>
 <div class="sent-box"><div class="sent-label">热度</div><div class="sent-today green">46家</div><div class="sent-yday">热度1.507需3·约92家未达标</div></div>
-<div class="sent-box"><div class="sent-label">可买入</div><div class="sent-today green">0只</div><div class="sent-yday">全部条件达标</div></div>
-<div class="sent-box"><div class="sent-label">仅观察</div><div class="sent-today orange">3只</div><div class="sent-yday">分数最高最多3只</div></div>
+<div class="sent-box"><div class="sent-label">达标</div><div class="sent-today green">0只</div><div class="sent-yday">只买评分最高1只</div></div>
+<div class="sent-box"><div class="sent-label">仅观察</div><div class="sent-today orange">3只</div><div class="sent-yday">相近最高3只·不操作</div></div>
 </div>
 <div class="muted">热度前日1.409，今天1.507，热度不降达标；但热度没到3，整体未达标。</div>
-<h2 id="sec-list">仅观察前3只（分数最高）</h2>
+<h2 id="sec-list">仅观察前3只（相近最高分·不操作）</h2>
 <div id="stocks"></div>
 </section>
 
@@ -82,29 +84,30 @@ summary::marker{color:#2563eb}
 <h2 id="sec-backtest">回测数据（V8.6）</h2>
 <div class="card">
 <b>历史回测</b>
-<div class="muted">2026-12-20换版·胜率优先·后期可调因子</div>
-<div class="bar-row"><div class="bar-label"><span>今年2026·233个交易日出手9次·赢8次·100次赢88.9次</span><span class="red" style="font-weight:700">样本少</span></div><div class="bar"><i style="flex:88.9;background:#ff5a5a"></i><span style="flex:11.1"></span></div></div><div id="backtest-lines"></div>
-<div class="muted" style="margin-top:10px">2026年平均涨7.33个点·全仓净值1.872倍·总收益率87.2个点·最大回撤3.7个点<br>样本只有9笔·过拟合风险<br>真实胜率大概率低于回测·退市股不在池·结果偏乐观<br>不保证收益·不构成投资建议</div>
-<div style="margin-top:16px"><b>V8.6实盘累计</b><div class="muted">2026-12-21起算·与回测分开标注</div><div id="live-lines"></div></div>
+<div class="muted">2026-12-20统一口径·只看2026年</div>
+<div class="bar-row"><div class="bar-label"><span>2026年·100次赢88.9次</span><span>出手9次·赢8次</span></div><div class="bar"><i style="flex:88.9;background:#ff5a5a"></i><span style="flex:11.1"></span></div></div><div id="backtest-lines"></div>
+<div class="muted" style="margin-top:10px">样本少·先说清<br>只有9笔·有过拟合风险<br>真实胜率大概率低于回测<br>88.9次不是以后保证<br>出手频率也不均匀<br>不保证收益·不构成投资建议</div>
+<div style="margin-top:16px"><b>V8.6实盘累计</b><div class="muted">2026-12-21起算·全仓一只口径</div><div id="live-lines"></div></div>
 </div>
 
 <h2>历史复盘</h2>
 <details id="sec-review"><summary>展开 / 收起历史复盘（2026年全部9笔+实盘）</summary>
-<div class="muted" style="margin-top:8px">2026年全部9笔·V8.6回测历史交易·全仓一只<br>只放全部达标·可买入的·仅观察不纳入<br>回测非实盘·实盘2026-12-21起算·与回测分开</div>
+<div class="muted" style="margin-top:8px">只放全部达标·可买入的·仅观察不纳入</div>
+<b>2026年全部9笔·回测历史交易</b>
 <div id="review-lines"></div>
 <div id="review-cards"></div>
-<div style="margin-top:16px"><b>实盘复盘</b><div id="live-review-lines"></div></div>
+<div style="margin-top:16px"><b>实盘复盘</b><div class="muted">2026-12-21起算·与回测分开</div><div id="live-review-lines"></div></div>
 </details>
 
 <h2>更多</h2>
 <details id="sec-params"><summary>选股参数（V8.6）</summary><div data-lines="params"></div></details>
-<details><summary>分数怎么算（满分100分）</summary><div data-lines="score"></div></details>
+<details><summary>分数怎么算（连续评分·满分100分）</summary><div data-lines="score"></div></details>
 <details id="sec-notes"><summary>更新日志 / 版本沿革</summary><div data-lines="log"></div></details>
 <details><summary>选股流程</summary><div data-lines="flow"></div></details>
 <details><summary>术语注释</summary><div data-lines="terms"></div></details>
 </section>
 
-<div class="muted" style="text-align:center;margin:18px 0 70px">截至12-18周五收盘V8.6重选·不构成买入建议</div>
+<div class="muted" style="text-align:center;margin:18px 0 70px">截至12-18周五收盘V8.6重选·生成2026-12-20 23:32·不构成买入建议</div>
 </div>
 
 <nav class="bottom-nav">
@@ -115,52 +118,41 @@ summary::marker{color:#2563eb}
 </nav>
 
 <script>
-var STOCKS=[
-{name:"华电能源",code:"600726",score:60.2,close:4.4,gain:9.181,vol:1.144,dev:8.214,cum5:5.263,high:4.41,ratio:99.77,watch:["板块排名靠前·收在最高附近", "站在5日10日均线上"],sector:["电力、热力生产和供应业池内88只", "平均涨1.10个点·剔除自己1.01个点", "龙头梅雁吉祥600868·大连热电600719·华电辽能600396均12-18涨停"],tail:["周一观察4.40至4.41元", "平开到高开0.3个点以内", "低开·一字涨停不买", "仅观察不操作"],hit:["量是平时的0.8到2倍", "站在5日和10日均线上", "收在最高附近（99.7以上）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "板块排名靠前", "股价不超过50元"],miss:["涨幅4.5–8.5个点", "前15天没涨停过", "离20日均线不远（不超过8个点）", "热度达标（需约92家）", "板块够强（平均至少2个点）"]},
-{name:"豫能控股",code:"001896",score:54.1,close:8.6,gain:6.304,vol:1.461,dev:2.35,cum5:0.939,high:8.71,ratio:98.74,watch:["涨幅在区间·量是平时的1.5倍", "板块排名靠前"],sector:["电力、热力生产和供应业池内88只", "平均涨1.10个点·剔除自己1.04个点", "龙头梅雁吉祥600868·大连热电600719·华电辽能600396均12-18涨停"],tail:["周一观察8.60至8.62元", "平开到高开0.3个点以内", "低开·一字涨停不买", "仅观察不操作"],hit:["涨幅4.5–8.5个点", "量是平时的0.8到2倍", "站在10日均线上", "离20日均线不远（不超过8个点）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "板块排名靠前", "股价不超过50元"],miss:["前15天没涨停过", "站在5日均线上", "收在最高附近（99.7以上）", "热度达标（需约92家）", "板块够强（平均至少2个点）"]},
-{name:"澳洋健康",code:"002172",score:50.3,close:4.8,gain:6.195,vol:1.613,dev:-0.528,cum5:0.418,high:4.95,ratio:96.97,watch:["涨幅在区间·站在5日10日均线上", "离20日均线不远"],sector:["化学纤维制造业池内20只", "平均涨0.50个点·剔除自己0.20个点", "板块内无涨停龙头"],tail:["周一观察4.80至4.81元", "平开到高开0.3个点以内", "低开·一字涨停不买", "仅观察不操作"],hit:["涨幅4.5–8.5个点", "量是平时的0.8到2倍", "站在5日和10日均线上", "离20日均线不远（不超过8个点）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "股价不超过50元"],miss:["前15天没涨停过", "收在最高附近（99.7以上）", "热度达标（需约92家）", "板块够强（平均至少2个点）", "板块排名靠前"]}
-];
-var REVIEW=[
-{name:"全聚德",code:"002186",buy:"2026-12-09买 8.86元·66.8分",sell:"12-14止盈卖9.92元·",result:"涨11.85个点",cls:"red",extra:"·累计净值1.872倍"},
-{name:"天奥电子",code:"002935",buy:"2026-11-30买 13.24元·89.2分",sell:"12-11到期卖13.75元·",result:"涨3.70个点",cls:"red",extra:"·累计净值1.674倍"},
-{name:"隆鑫通用",code:"603766",buy:"2026-08-18买 13.59元·53.4分",sell:"08-31到期卖14.61元·",result:"涨7.39个点",cls:"red",extra:"·累计净值1.614倍"},
-{name:"牧原股份",code:"002714",buy:"2026-08-11买 40.26元·41.8分",sell:"08-24到期卖38.83元·",result:"跌3.70个点",cls:"green",extra:"·累计净值1.503倍"},
-{name:"长城科技",code:"603897",buy:"2026-07-28买 24.70元·50.3分",sell:"08-10到期卖26.32元·",result:"涨6.41个点",cls:"red",extra:"·累计净值1.561倍"},
-{name:"辰欣药业",code:"603367",buy:"2026-07-02买 13.37元·57.9分",sell:"07-15止盈卖14.97元·",result:"涨11.85个点",cls:"red",extra:"·累计净值1.467倍"},
-{name:"天风证券",code:"601162",buy:"2026-06-23买 3.38元·73.6分",sell:"07-02止盈卖3.79元·",result:"涨11.85个点",cls:"red",extra:"·累计净值1.311倍"},
-{name:"华钰矿业",code:"601020",buy:"2026-06-16买 22.98元·77.3分",sell:"06-22止盈卖25.74元·",result:"涨11.85个点",cls:"red",extra:"·累计净值1.172倍"},
-{name:"伟时电子",code:"605218",buy:"2026-04-09买 17.56元·58.3分",sell:"04-22到期卖18.43元·",result:"涨4.80个点",cls:"red",extra:"·累计净值1.048倍"}
-];
-var LINES={
-backtest:["今年2026共233个交易日", "出手9次·赢8次", "100次赢88.9次", "平均涨7.33个点", "全仓净值1.872倍", "总收益率87.2个点", "最大回撤3.7个点", "样本少·过拟合风险", "真实胜率大概率更低", "只买平开到高开0.3个点以内", "符合多只列分数最高3只", "只买评分最高1只·全仓一只", "持仓重叠忽略照样记", "分数并列选股价低的", "涨12个点止盈·跌7个点止损", "持有10天含买入日", "买入当天不查止盈止损", "扣0.15个点成本", "主力资金只记录·不作硬条件"],
-live:["目前0只·暂无已完成交易","仅观察不计入实盘累计","与历史回测分开·不混算"],
-review:["V8.6回测历史交易·2026年全部9笔","全仓一只·只买评分最高1只·每笔扣0.15个点成本","出手9次·赢8次·100次赢88.9次·平均涨7.33个点","净值1.872倍·总收益率87.2个点·最大回撤3.7个点","回测非实盘·仅观察不纳入"],
-liveReview:["暂无实盘记录","2026-12-21起算","仅观察不纳入"],
-params:["入选：主板非ST", "入选：股价不超过50元", "入选：涨了4.5至8.5个点", "入选：量是平时的0.8到2倍", "入选：前15天没涨停过", "入选：站在5日和10日均线上", "入选：收在最高附近（99.7以上）", "入选：离20日均线不远（不超过8个点）", "入选：前5天没大涨（累计不超过12个点）", "入选：热度达标·池内涨停占比乘100至少3", "现市场约需92家才出手", "入选：热度不比昨天低", "入选：板块够强·剔除自己后算·平均至少2个点", "入选：板块排名前20左右", "评分：连续评分满分100", "涨幅30·板块平均20·板块排名15", "热度10·量比10·离20日均线10·前5天累计5", "量比1.4倍满分", "买入：次日平开到高开0.3个点以内", "符合多只列分数最高3只", "只买评分最高1只·全仓一只", "持仓重叠忽略照样记", "分数并列选股价低的", "不符合列相近3个最高分仅观察不操作", "剔除：低开不买", "剔除：高开超过0.3个点不追", "剔除：一字涨停买不到", "卖出：涨12个点止盈", "卖出：跌7个点止损", "持有10天含买入日·到期收盘卖", "买入当天不查止盈止损", "主力资金只记录·不作硬条件", "市场情绪参考：全市场涨停家数", "非ST超50家只作参考·不拦截选股"],
-score:["连续评分满分100", "涨幅30分·4.5到8.5个点线性", "板块平均涨幅20分·达到6个点满分", "板块排名15分·前20左右到第一名", "热度10分·达到6满分", "量比10分·1.4倍满分偏离扣分", "离20日均线10分·离8个点0分", "前5天累计5分·累计12个点0分", "分数并列选股价低的", "只买评分最高1只·全仓一只", "红75分以上·黄50至74分", "分数只排顺序·不等于概率", "不保证收益·竞价定选为准"],
-log:["现行：首板埋伏模型 V8.6","2026-12-20按新条件更新为V8.6","周一2026-12-21起按V8.6","V8.5已作废·只作沿革","涨4.5至8.5个点·量0.8到2倍·热度至少3","板块排名前20左右·去掉龙头和均线斜率硬条件","竞价只买平开到高开0.3个点以内","符合多只列分数最高3只·只买最高1只全仓","持仓重叠忽略照样记·并列选股价低的","不符合列相近3个最高分仅观察不操作","今年233个交易日出手9次赢8次","100次赢88.9次·平均涨7.33个点","全仓净值1.872倍·总收益率87.2个点","最大回撤3.7个点·样本少·过拟合风险","12-18按V8.6重选：可买入0只","仅观察3只·热度46家未达标","每日14:55预选·9:26定选","周五15:30复盘·同步Telegram","历史复盘只放达标股","仅观察不进复盘·不计战绩","实盘累计与回测分开","不混算·从2026-12-21起算","数据限制：","行业映射个别与主业不符","原始行情缺失不编造","名单怎么选：","符合多只列分数最高3只可买入","只买评分最高1只·全仓一只","无达标列相近3个最高分仅观察不操作","仅观察永不给值得买","结论固定两行：","第一行结论整行加粗","第二行写买不买与竞价区间","V1至V8.6版本沿革要点：","版本只用Vx命名·旧版只作沿革不执行","V5：2026-12-18选定·涨5.5至7.5个点·放量1.5倍","V5：热度64家以上·涨17止盈·跌9止损·持有7天","V5已于2026-12-19被V6取代","V6：2026-12-19选定·板块平均至少2个点","V6：热度约123家·高开2.5个点以内","V6：涨15止盈·跌7止损·持有3天","V6已于2026-12-20被V7取代","V7：2026-12-20候选乙换版·热度约76家","V7：量不萎缩·离20日均线不超过6个点","V7：高开1.5个点以内·涨12止盈·跌7止损·持有10天","V7已于2026-12-20被V8取代","V8：离20日均线放宽到8个点·其余同V7","V8已于2026-12-20被V8.5取代","V8.5：量0.8到1.5倍·板块龙头·均线斜率·竞价0.5个点以内","V8.5已于2026-12-20被V8.6取代","数据限制补充：","退市股不在池·结果偏乐观","历史ST状态不可得","涨停按涨9.5个点以上近似","日K触发止盈止损为近似成交","主力资金只有120天数据·只记录不作硬条件","竞价量不纳入","无分钟行情·盘中持续性未测","2026-12-20合并唯一源头：","App空间首板雷达为唯一源头","网页版为同步镜像·内容逐项对齐","共享空间网页版已删除·不再更新或重建","历史复盘可折叠·默认收起·2026年全部9笔","必要连接必须同步：App更新后同步网页版","交易日9:26·14:55·15:10更新·周末不更"],
-flow:["1.交易日14:55全市场预选", "2.核涨幅·量0.8到2倍·最高附近·均线", "3.核热度·板块·股价·连续评分", "4.符合多只列分数最高3只", "5.次日9:26竞价只买评分最高1只·全仓一只", "6.低开·一字·高开超过0.3个点剔除", "7.不符合列相近3个最高分仅观察不操作", "8.涨12止盈·跌7止损·持有10天含买入日", "9.周五15:30复盘·发TG"],
-terms:["首板：久无涨停后的第一个涨停", "埋伏：涨停前一日先选出来", "量：是平时的0.8到2倍", "收在最高附近：离最高很近", "热度达标：占比乘100至少3", "现市场约需92家才出手", "热度不降：不比昨天低", "板块够强：同行业平均剔除自己后算·不到2个点不算", "板块排名：前20左右", "离20日均线不远：不超过8个点", "前5天没大涨：累计不超过12个点", "评分：连续评分满分100", "只买评分最高1只·全仓一只", "持仓重叠忽略照样记", "分数并列选股价低的", "主力资金：只记录·不作硬条件", "市场情绪参考：全市场涨停家数", "非ST超50家只作参考·不拦截选股", "可买入：全部条件达标", "仅观察：未达标·不操作·永不给值得买", "竞价条：中间平开·右红左绿·灰点未开始", "竞价条竖线：高开0.3个点上限", "历史复盘：只放达标股"]
-};
+var STOCKS=[{"name": "兆新股份", "code": "002256", "score": 48.69, "close": 2.44, "gain": 7.018, "vol": 5.587, "dev": 2.199, "cum5": 4.274, "high": 2.51, "ratio": 97.21, "parts": [18.88, 3.44, 13.38, 2.51, 0, 7.25, 3.22], "watch": ["涨幅在达标区间·站上5日10日均线", "前15天没涨停过·前5天没大涨"], "sector": ["电力、热力生产和供应业", "剔除自己平均涨1.03个点", "排名第12共103个行业·百分位89.22"], "leader": ["龙头梅雁吉祥600868·大连热电600719", "华电辽能600396均12-18涨停"], "hit": ["主板非ST", "股价不超过50元", "涨幅4.5–8.5个点", "前15天没涨停过", "站上5日均线", "站上10日均线", "离20日均线不远（不超过8个点）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "板块排名靠前（前20左右）"], "miss": ["量比0.8–2倍", "收在最高附近（99.7以上）", "热度达标（至少3·需约92家）", "板块够强（平均至少2个点）"], "tail": ["周一观察不低于2.44元·不超2.44元", "只有平开价在观察区间", "平开到高开0.3个点以内", "低开·一字涨停·高开超0.3不买", "仅观察不操作·不升级可买入"]}, {"name": "三特索道", "code": "002159", "score": 38.05, "close": 13.82, "gain": 4.381, "vol": 1.415, "dev": 7.29, "cum5": -0.861, "high": 14.02, "ratio": 98.57, "parts": [0, 5.34, 14.41, 2.51, 9.89, 0.89, 5], "watch": ["量比达标·是平时1.4倍", "站上5日10日均线·前15天没涨停过"], "sector": ["公共设施管理业", "剔除自己平均涨1.60个点", "排名第5共103个行业·百分位96.08"], "leader": ["龙头峨眉山Ａ000888·12-18涨停"], "hit": ["主板非ST", "股价不超过50元", "量比0.8–2倍", "前15天没涨停过", "站上5日均线", "站上10日均线", "离20日均线不远（不超过8个点）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "板块排名靠前（前20左右）"], "miss": ["涨幅4.5–8.5个点", "收在最高附近（99.7以上）", "热度达标（至少3·需约92家）", "板块够强（平均至少2个点）"], "tail": ["周一观察不低于13.82元·不超13.86元", "平开到高开0.3个点以内", "低开·一字涨停·高开超0.3不买", "仅观察不操作·不升级可买入"]}, {"name": "侨银股份", "code": "002973", "score": 37.63, "close": 8.5, "gain": 3.03, "vol": 2.143, "dev": 3.343, "cum5": 0.95, "high": 8.66, "ratio": 98.15, "parts": [0, 5.59, 14.41, 2.51, 4.69, 5.82, 4.6], "watch": ["站上5日10日均线·前15天没涨停过", "前5天没大涨·离20日均线不远"], "sector": ["公共设施管理业", "剔除自己平均涨1.68个点", "排名第5共103个行业·百分位96.08"], "leader": ["龙头峨眉山Ａ000888·12-18涨停"], "hit": ["主板非ST", "股价不超过50元", "前15天没涨停过", "站上5日均线", "站上10日均线", "离20日均线不远（不超过8个点）", "前5天没大涨（累计不超过12个点）", "热度不比昨天低", "板块排名靠前（前20左右）"], "miss": ["涨幅4.5–8.5个点", "量比0.8–2倍", "收在最高附近（99.7以上）", "热度达标（至少3·需约92家）", "板块够强（平均至少2个点）"], "tail": ["周一观察不低于8.50元·不超8.52元", "平开到高开0.3个点以内", "低开·一字涨停·高开超0.3不买", "仅观察不操作·不升级可买入"]}];
+var REVIEW=[{"name": "全聚德", "code": "002186", "buy": "2026-12-09买8.86元·68.2分", "sell": "12-14止盈卖9.92元·", "result": "涨11.85个点", "cls": "red", "extra": "·累计净值1.935倍"}, {"name": "铜峰电子", "code": "600237", "buy": "2026-11-30买7.16元·89.3分", "sell": "12-11到期卖7.35元·", "result": "涨2.50个点", "cls": "red", "extra": "·累计净值1.730倍"}, {"name": "隆鑫通用", "code": "603766", "buy": "2026-08-18买13.59元·55.7分", "sell": "08-31到期卖14.61元·", "result": "涨7.39个点", "cls": "red", "extra": "·累计净值1.688倍"}, {"name": "牧原股份", "code": "002714", "buy": "2026-08-11买40.26元·48.5分", "sell": "08-24到期卖38.83元·", "result": "跌3.70个点", "cls": "green", "extra": "·累计净值1.572倍"}, {"name": "远程股份", "code": "002692", "buy": "2026-07-28买3.76元·49.8分", "sell": "08-10到期卖4.19元·", "result": "涨11.29个点", "cls": "red", "extra": "·累计净值1.632倍"}, {"name": "辰欣药业", "code": "603367", "buy": "2026-07-02买13.37元·64.9分", "sell": "07-15止盈卖14.97元·", "result": "涨11.85个点", "cls": "red", "extra": "·累计净值1.466倍"}, {"name": "天风证券", "code": "601162", "buy": "2026-06-23买3.38元·74.4分", "sell": "07-02止盈卖3.79元·", "result": "涨11.85个点", "cls": "red", "extra": "·累计净值1.311倍"}, {"name": "华钰矿业", "code": "601020", "buy": "2026-06-16买22.98元·70.9分", "sell": "06-22止盈卖25.74元·", "result": "涨11.85个点", "cls": "red", "extra": "·累计净值1.172倍"}, {"name": "伟时电子", "code": "605218", "buy": "2026-04-09买17.56元·61.1分", "sell": "04-22到期卖18.43元·", "result": "涨4.80个点", "cls": "red", "extra": "·累计净值1.048倍"}];
+var LINES={"backtest": ["2026年233个交易日", "出手9次·赢8次", "100次赢88.9次", "平均涨7.74个点", "全仓一只净值1.935倍", "总收益率93.5个点", "最多回落3.7个点", "只买评分最高1只", "分数并列选股价低的", "分数再并列选代码小的", "持仓重叠忽略·照样记收益", "扣0.15个点成本", "涨12个点止盈·跌7个点止损", "持有10天含买入日", "买入当天不查止盈止损", "只买平开到高开0.3以内"], "live": ["目前0只·暂无已完成交易", "仅观察不计入实盘累计", "与历史回测分开·不混算"], "review": ["2026年全部9笔·回测历史交易", "按买入日期倒序·最新在上", "累计净值按时间顺序算", "倒序看不单调是正常的", "V8.6统一口径·233个交易日", "全仓一只·只买评分最高1只", "持仓重叠忽略·照样记收益", "分数并列选股价低的", "每笔扣0.15个点成本", "出手9次·赢8次·100次赢88.9次", "平均涨7.74个点·净值1.935倍", "总收益率93.5个点·最多回落3.7个点", "回测非实盘·仅观察不纳入", "不是实盘累计·实盘12-21起算"], "liveReview": ["暂无实盘记录", "2026-12-21起算·与回测分开", "仅观察不进历史复盘", "有达标记录后逐日增加"], "params": ["严格达标共14项·全满足才可买入", "1.主板非ST", "2.股价不超过50元·恰好50合格", "3.涨幅4.5–8.5个点·含两端", "4.量比0.8–2倍·含两端", "量比等于当日量除以前5日均量", "5.前15天没涨停过", "涨停按涨至少9.5个点算", "距上次涨停超过15个交易日", "6.站上5日均线·收盘严格高于", "7.站上10日均线·收盘严格高于", "均线含信号日收盘价", "8.收在最高附近（99.7以上）", "收盘不低于最高价乘0.997", "9.离20日均线不远（不超过8个点）", "距离取绝对值·上下都算", "恰好8个点合格", "10.前5天没大涨（累计不超过12个点）", "含信号日·恰好12个点合格", "11.热度达标（至少3·需约92家）", "热度等于池内涨停家数除以", "池内有行情只数再乘100", "12.热度不比昨天低·相等合格", "13.板块够强（平均至少2个点）", "同行业平均剔除自己后算", "14.板块排名靠前（前20左右）", "排名百分位至少80·恰好80合格", "判定认百分位·前20只是说法", "行业未映射或当日不足2只", "板块两项未命中·评分得0分", "去掉板块龙头硬条件", "去掉均线斜率硬条件", "相近池硬门槛4条：", "主板非ST·股价不超过50元", "涨幅3.0–8.5个点·超8.5不进", "前15天没涨停过", "其余10项至少满足6项", "相近池按评分列最高3只仅观察", "执行：达标多只列分数最高3只", "只买评分最高1只·全仓一只", "分数并列选股价低的", "再并列选代码小的", "持仓重叠忽略·照样记收益", "竞价先扫全部达标再选最高分", "买入：不低于平开价·不超上限价", "上限等于收盘乘1.003向下取到分", "平开到高开0.3个点以内合格", "低开不买·一字涨停不买", "高开超过0.3个点不买", "卖出：涨12个点止盈", "卖出：跌7个点止损", "持有10天含买入日·到期收盘卖", "买入当天不查止盈止损", "同日止盈止损都触发先按止损", "主力资金只记录·不作硬条件", "市场情绪参考：全市场涨停家数", "只作参考·不拦截选股"], "score": ["连续评分满分100分·七项构成", "涨幅30分：4.5个点得0分", "8.5个点得30分·每1个点7.5分", "超8.5对称扣分·12.5个点0分", "低于4.5个点得0分", "板块平均20分：平均除以6乘20", "平均到6个点满分·负数0分", "板块排名15分：百分位除以100乘15", "百分位80得12分·100得15分", "热度10分：热度除以6乘10", "热度到6满分·同日人人相同", "量比10分：1.4倍满分", "偏离每0.14倍约扣1分", "0倍或2.8倍得0分", "离20日均线10分：距离取绝对值", "贴均线满分·离8个点0分", "前5天累计5分：累计不高于0满分", "累计12个点0分·负数不多给", "总分按未四舍五入分项相加排序", "显示分项相加可能差0.1分", "达标多只列分数最高3只", "只买评分最高1只·全仓一只", "分数并列选股价低的", "无达标列相近最高3只仅观察", "仅观察不操作·不升级可买入", "分数颜色：红60分以上", "黄45至59分·绿45分以下", "评分条七段颜色与App一致", "分数只排顺序·不等于概率", "不保证收益·竞价定选为准"], "log": ["现行：首板埋伏模型 V8.6", "2026-12-20晚统一口径修错", "生成时间见页面顶部", "周一2026-12-21按统一口径", "离20日均线取绝对值", "排名分等于百分位除以100乘15", "相近池硬门槛加其余至少6项", "竞价标签统一不低于·不超", "结论第二行改短版·手机可读", "命中计数统一14项", "评分条补七项构成·颜色统一", "竞价条刻度统一·半条1个点", "竖线在高开0.3个点处", "12-18重选：可买入0只", "仅观察兆新股份·三特索道·侨银股份", "热度46家1.507未达标·不值得买", "回测换统一口径新9笔", "出手9次赢8次·平均涨7.74个点", "净值1.935倍·总收益率93.5个点", "样本少·有过拟合风险", "真实胜率大概率低于回测", "每日14:55预选·9:26定选", "周五15:30复盘·同步TG", "历史复盘只放实际买入的", "仅观察不进复盘·不计战绩", "实盘累计与回测分开", "不混算·从2026-12-21起算", "App空间首板雷达为唯一源头", "网页版为同步镜像·逐项对齐", "历史复盘可折叠·默认收起", "版本沿革：旧版已作废", "V8.6为现行版·旧名单分数作废", "数据限制：退市股不在池", "结果可能偏好·不编造数据"], "flow": ["1.交易日14:55全市场预选", "2.核14项条件·热度·板块·股价", "3.连续评分排出分数高低", "4.达标列最高3只·只买最高1只", "5.无达标相近3只仅观察不操作", "6.次日9:26先扫全部达标竞价", "7.竞价合格里选评分最高1只", "8.低开·一字·高开超0.3剔除", "9.涨12止盈·跌7止损·持有10天", "10.周五15:30复盘·发TG"], "terms": ["首板：久无涨停后的第一个涨停", "埋伏：涨停前一日先选出来", "量比0.8–2倍：量不萎缩也不过大", "收在最高附近：离最高很近", "热度达标：占比乘100至少3", "现市场约需92家才出手", "热度不降：不比昨天低", "板块够强：同行业平均至少2个点", "剔除自己后算·不到2个点不算", "板块排名靠前：百分位至少80", "离20日均线：距离取绝对值", "前5天没大涨：累计不超过12个点", "相近池：硬门槛4条加其余6项", "连续评分：按强弱程度给分", "满分100·能排出最高3只", "只买最高1只：全仓一只", "分数并列：选股价低的", "重叠忽略：照样记收益", "市场情绪参考：全市场涨停家数", "只作参考·不拦截选股", "可买入：14项全部达标", "仅观察：未达标·不操作", "落在竞价区间也不升级", "竞价条：次日能开的范围", "中间平开·右红左绿·灰点未开始", "半条代表1个点·竖线0.3个点", "不低于平开价·不超上限价", "低开不买·一字涨停不买", "高开超过0.3个点不买", "主力资金：只记录·不作硬条件", "历史复盘：只放实际买入的"]};
+var PART_LABELS=["涨幅/30","板块平均/20","板块排名/15","热度/10","量比/10","离20日线/10","前5天/5"];
+var PART_COLORS=["#ff2d2d","#ff8a5a","#ffb020","#2563eb","#22c55e","#7c3aed","#647084"];
 function gainText(p){return p>0?"涨了"+p.toFixed(1)+"个点":p<0?"跌了"+Math.abs(p).toFixed(1)+"个点":"平盘";}
-function scoreColor(s){return s>=75?"#ff5a5a":s>=50?"#ffb020":"#3ddc84";}
-function renderLines(el,lines){el.innerHTML=lines.map(function(l){return '<div class="line">'+l+"</div>";}).join("");}
+function fmt1(n){return (Math.round(n*10)/10).toFixed(1);}
+function scoreCls(s){return s>=60?"red":s>=45?"orange":"green";}
+function renderLines(el,ls){el.innerHTML=ls.map(function(l){return '<div class="line">'+l+"</div>";}).join("");}
 function stockCard(s,i){
-  var low=s.close.toFixed(2);var high=(s.close*1.003).toFixed(2);
+  var low=s.close.toFixed(2);
+  var high=(Math.floor(s.close*1.003*100)/100).toFixed(2);
   var h='<div class="card"><div class="name">'+(i+1)+". "+s.name+" "+s.code+"</div>";
   h+='<div class="orange" style="font-weight:700">仅观察·命中'+s.hit.length+"/"+(s.hit.length+s.miss.length)+"个条件</div>";
-  h+='<div class="bar-row"><div class="bar-label"><span>评分 <b class="red" style="font-size:17px">'+s.score.toFixed(1)+'分</b> / 满分100</span><span>收 '+s.close.toFixed(2)+'</span></div><div class="bar"><i style="flex:'+s.score+';background:'+scoreColor(s.score)+'"></i><span style="flex:'+(100-s.score)+'"></span></div></div>';
+  h+='<div class="muted">仅观察·不操作·不升级可买入</div>';
+  h+='<div class="bar-row"><div class="bar-label"><span>评分 <b class="'+scoreCls(s.score)+'" style="font-size:17px">'+fmt1(s.score)+'分</b> / 满分100</span><span>收 '+s.close.toFixed(2)+'</span></div><div class="bar" aria-label="评分构成">';
+  s.parts.forEach(function(p,j){if(p>0)h+='<i style="width:'+p+'%;background:'+PART_COLORS[j]+'"></i>';});
+  h+='</div>';
+  for(var k=0;k<PART_LABELS.length;k+=2){
+    var seg=PART_LABELS.slice(k,k+2).map(function(lab,j){var p=lab.split("/");return p[0]+fmt1(s.parts[k+j])+"/"+p[1]+"分";}).join("·");
+    h+='<div class="muted">'+seg+"</div>";
+  }
+  h+='</div>';
   h+='<span class="red" style="font-weight:700">'+gainText(s.gain)+"</span>·量是平时的"+s.vol.toFixed(1)+"倍<br>";
   h+="离20日均线："+(s.dev>=0?"上方":"下方")+Math.abs(s.dev).toFixed(1)+"个点<br>";
   h+="前5天累计"+(s.cum5>=0?"涨了":"跌了")+Math.abs(s.cum5).toFixed(1)+"个点";
   h+='<div class="bar-row"><div class="bar-label"><span><b>竞价条</b></span><span class="muted" style="font-weight:700">未开始竞价</span></div>';
-  h+='<div class="range" aria-label="竞价条，中间平开，竖线为高开0.3个点上限，未开始竞价"><span class="seg-left"></span><span class="seg-mid"></span><span class="auction-cap"></span><span class="seg-right"></span><span class="auction-center"></span><b class="auction-dot"></b></div>';
-  h+='<div class="range-labels"><span>平开'+low+'元</span><span>小于'+high+'元</span></div>';
-  h+='<div class="muted">竖线为高开0.3个点上限·高开超过0.3个点不买</div></div>';
+  h+='<div class="range" aria-label="竞价条，中间平开，半条代表1个点，竖线为高开0.3个点上限，未开始竞价"><span class="seg-left"></span><span class="seg-mid"></span><span class="auction-cap"></span><span class="seg-right"></span><span class="auction-center"></span><b class="auction-dot"></b></div>';
+  h+='<div class="range-labels"><span>平开'+low+'元</span><span>不超'+high+'元·高开不超0.3个点</span></div>';
+  h+='<div class="muted">仅观察不操作·落在区间也不升级可买入；低开、一字涨停、高开超过0.3个点不买</div></div>';
   h+='<div class="stock-note"><div>最新行情12-18：现价'+s.close.toFixed(2)+'·<span class="red" style="font-weight:700">'+gainText(s.gain)+"</span></div>";
   h+="<div>最高"+s.high.toFixed(2)+"·收盘离最高差"+Math.max(0,100-s.ratio).toFixed(2)+"个点</div>";
   s.watch.forEach(function(w,j){h+="<div>"+(j===0?"值得观察：":"")+w+"</div>";});
-  s.sector.forEach(function(w){h+="<div>"+w+"</div>";});
+  s.sector.forEach(function(w,j){h+="<div>"+(j===0?w:"·"+w)+"</div>";});
+  s.leader.forEach(function(w,j){h+="<div>"+(j===0?w:"·"+w)+"</div>";});
   h+="</div>";
   h+='<div class="line" style="margin-top:8px"><b class="red">命中条件</b></div>';
   s.hit.forEach(function(c){h+='<div class="line">✓ '+c+"</div>";});
@@ -184,9 +176,9 @@ document.querySelectorAll("[data-lines]").forEach(function(el){renderLines(el,LI
 function fitConclusion(){
   var box=document.getElementById("sec-conclusion");
   if(!box||!box.clientWidth)return;
-  var lines=box.querySelectorAll(".conclusion-line"),size=16;
+  var ls=box.querySelectorAll(".conclusion-line"),size=16;
   box.style.fontSize=size+"px";
-  while(size>8&&(lines[0].scrollWidth>lines[0].clientWidth||lines[1].scrollWidth>lines[1].clientWidth)){
+  while(size>9&&(ls[0].scrollWidth>ls[0].clientWidth||ls[1].scrollWidth>ls[1].clientWidth)){
     size-=0.25;box.style.fontSize=size+"px";
   }
 }
