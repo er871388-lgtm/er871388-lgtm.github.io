@@ -83,8 +83,7 @@ summary::marker{color:#2563eb}
 <div class="card">
 <b>历史回测</b>
 <div class="muted">2026-12-20换版·胜率优先·后期可调因子</div>
-<div class="bar-row"><div class="bar-label"><span>今年2026·成交12笔·100次赢83.3次</span><span class="red" style="font-weight:700">样本少</span></div><div class="bar"><i style="flex:83.3;background:#ff5a5a"></i><span style="flex:16.7"></span></div></div><div class="bar"><i style="flex:59.2;background:#ffb020"></i><span style="flex:40.8"></span></div></div>
-<div id="backtest-lines"></div>
+<div class="bar-row"><div class="bar-label"><span>今年2026·成交12笔·100次赢83.3次</span><span class="red" style="font-weight:700">样本少</span></div><div class="bar"><i style="flex:83.3;background:#ff5a5a"></i><span style="flex:16.7"></span></div></div><div id="backtest-lines"></div>
 <div class="muted" style="margin-top:10px">2026年平均涨6.02个点·净值1.421倍·回撤3.57个点<br>样本只有12笔·过拟合风险<br>真实胜率大概率低于回测·退市股不在池·结果偏乐观<br>不保证收益·不构成投资建议</div>
 <div style="margin-top:16px"><b>V8.5实盘累计</b><div class="muted">2026-12-21起算·与回测分开标注</div><div id="live-lines"></div></div>
 </div>
@@ -148,7 +147,7 @@ function gainText(p){return p>0?"涨了"+p.toFixed(1)+"个点":p<0?"跌了"+Math
 function scoreColor(s){return s>=75?"#ff5a5a":s>=50?"#ffb020":"#3ddc84";}
 function renderLines(el,lines){el.innerHTML=lines.map(function(l){return '<div class="line">'+l+"</div>";}).join("");}
 function stockCard(s,i){
-  var low=s.close.toFixed(2);var high=(s.close*1.015).toFixed(2);
+  var low=s.close.toFixed(2);var high=(s.close*1.005).toFixed(2);
   var h='<div class="card"><div class="name">'+(i+1)+". "+s.name+" "+s.code+"</div>";
   h+='<div class="orange" style="font-weight:700">仅观察·命中'+s.hit.length+"/"+(s.hit.length+s.miss.length)+"个条件</div>";
   h+='<div class="bar-row"><div class="bar-label"><span>评分 <b class="red" style="font-size:17px">'+s.score.toFixed(1)+'分</b> / 满分100</span><span>收 '+s.close.toFixed(2)+'</span></div><div class="bar"><i style="flex:'+s.score+';background:'+scoreColor(s.score)+'"></i><span style="flex:'+(100-s.score)+'"></span></div></div>';
