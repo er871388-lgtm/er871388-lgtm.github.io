@@ -55,6 +55,12 @@ summary::marker{color:#2563eb}
 .review-name{font-weight:700}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);border-top:1px solid #dde3ec;display:flex;justify-content:space-around;padding-top:6px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));font-size:13px;font-weight:700;color:#3c4657;z-index:10}
 .bottom-nav button{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:8px 6px;min-height:40px}
+.sentiment{background:#fff;border-radius:12px;padding:12px;margin:12px 0;font-size:13px}
+.sentiment-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sentiment-title{font-weight:700;font-size:14px}
+.sentiment-date{color:#647084;font-size:12px}
+.sentiment .line{white-space:nowrap;overflow-x:auto}
+.sentiment-note{color:#647084;font-size:12px;margin-top:8px;line-height:1.6}
 [id]{scroll-margin-top:20px}
 [hidden]{display:none!important}
 </style>
@@ -69,6 +75,7 @@ summary::marker{color:#2563eb}
 <section id="page-home">
 <div class="stop conclusion" id="sec-conclusion"><span class="conclusion-line"><b>不操作</b></span><span class="conclusion-line">严格达标0只·热度未达标</span></div>
 <div class="card"><b>不操作</b><div class="line">严格达标0只·没有A级·没有B级以上</div><div class="line">热度31家，未达69家</div><div class="line">无持仓</div><details style="margin-top:10px"><summary>细节</summary><div class="line">15:15收盘复核版·仅观察0只·相近池0只·不值得买·与预选一致无更正·无主选不凑名单</div><div class="line">热度31家1.017未达2.25（约69家）·全市场非ST涨停32家只作参考</div><div class="line">竞价未开始·无竞价区间·次日9:26无预选最高分可看</div><div class="line">重叠备注：无未平仓持仓·已有未卖0只·同时共0只·需要0份满仓资金</div><div class="line">无持有第2天板块绿清仓·广联达仅观察第2天板块绿清仓已确认（软件和信息技术服务业板块平均剔除自己收盘跌2.12个点）收盘7.89元结算跌3.10个点·仅观察不计实盘</div><div class="line">今日9:26定选：严格达标0只·实际买入0只·仅观察中信银行601998·竞价9.38元低开0.64个点未落在区间·不操作</div></details></div>
+<div class="sentiment" id="sec-sentiment"><div class="sentiment-head"><span class="sentiment-title">情绪四行</span><span class="sentiment-date">2026-12-23</span></div><div class="line">美股情绪 纳指昨夜收盘 <b class="red">涨0.54个点</b> | 纳指期货 <b class="red">涨0.56个点</b> | <b>中性</b></div><div class="line">涨跌停 主板涨停 <b class="red">30家</b> | 跌停 <b class="green">24家</b> | 炸板 18家</div><div class="line">晋级率 1进2 21.1个点 | 2进3 0.0个点 | 3进4 0.0个点 | 4进5 100.0个点</div><div class="line">最高连板 <b class="red">5板</b> 粤宏远Ａ</div><div class="sentiment-note">首板门槛：热度2.25约69家、只买A级（80分以上），两项都过才买；纳指双冷只作参考。</div></div>
 <h2>今日家数</h2>
 <div class="sent-grid">
 <div class="sent-box"><div class="sent-label">池内涨停</div><div class="sent-today green">31家</div><div class="sent-yday">收盘·主板池内</div></div>
