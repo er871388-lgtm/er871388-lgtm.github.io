@@ -49,7 +49,7 @@ summary::marker{color:#2563eb}
 .refresh-line{color:#647084;font-size:12px;padding:8px 0 4px;flex:1}
 .refresh-btn{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:6px 16px;font-size:13px;font-weight:700;cursor:pointer;flex:0 0 auto}
 .tabs{display:inline-flex;gap:2px;margin:8px 0 4px;background:#fff;padding:2px;border-radius:8px;border:1px solid #dde3ec}
-.tabs button{width:56px;padding:5px 0;border:0;border-radius:6px;background:transparent;color:#647084;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.tabs button{min-width:56px;padding-left:8px;padding-right:8px;padding:5px 0;border:0;border-radius:6px;background:transparent;color:#647084;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
 .tabs button.on{background:#2563eb;color:#fff}
 .review-card{background:#f4f6fa;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.65}
 .review-name{font-weight:700}
@@ -69,7 +69,7 @@ summary::marker{color:#2563eb}
 <div class="tpl">
 <div class="top-row"><div class="refresh-line">12月23日收盘版</div><button class="refresh-btn" type="button" onclick="location.reload()">刷新</button></div>
 <div class="muted">明天9:26竞价定选</div>
-<div class="tabs"><button id="tab-home" class="on" type="button">App</button><button id="tab-model" type="button">模型</button></div>
+<div class="tabs"><button id="tab-home" class="on" type="button">App</button><button id="tab-model" type="button">模型</button><button id="tab-huanxin" type="button">焕新版</button></div>
 <noscript><div class="card">名单区需要开启脚本才能显示·结论：可买入0只·仅观察0只·不值得买·15:15收盘复核版·严格达标0只相近池0只·不操作</div></noscript>
 
 <section id="page-home">
@@ -112,6 +112,32 @@ summary::marker{color:#2563eb}
 <details><summary>术语注释</summary><div data-lines="terms"></div></details>
 </section>
 
+
+<section id="page-huanxin" hidden>
+<h2>焕新版（影子模型）</h2>
+<div class="card"><b>只观察记录·不买入·不打分</b>
+<div class="line">12月23日收盘筛选：符合8只</div>
+<div class="line">主板20元以下·首板启动前埋伏·缩量蓄势后放量启动</div></div>
+<div class="card"><div class="name">1. 上港集团 600018 <a href="https://gp.leetap.com/stock/600018" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘6.08元·<span class="red" style="font-weight:700">涨了2.18个点</span>·量比1.58倍</div><div class="line">离20日均线上方2.48个点·缩量优先·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">2. 洪城环境 600461 <a href="https://gp.leetap.com/stock/600461" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘8.90元·<span class="red" style="font-weight:700">涨了2.06个点</span>·量比1.24倍</div><div class="line">离20日均线上方5.03个点·缩量优先·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">3. 物产中大 600704 <a href="https://gp.leetap.com/stock/600704" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘5.33元·<span class="red" style="font-weight:700">涨了2.30个点</span>·量比2.22倍</div><div class="line">离20日均线上方5.09个点·缩量优先·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">4. 浦发银行 600000 <a href="https://gp.leetap.com/stock/600000" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘10.86元·<span class="red" style="font-weight:700">涨了2.07个点</span>·量比1.44倍</div><div class="line">离20日均线上方4.29个点·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">5. 徐工机械 000425 <a href="https://gp.leetap.com/stock/000425" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘6.60元·<span class="red" style="font-weight:700">涨了3.12个点</span>·量比1.96倍</div><div class="line">离20日均线上方4.67个点·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">6. 广州港 601228 <a href="https://gp.leetap.com/stock/601228" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘3.22元·<span class="red" style="font-weight:700">涨了2.55个点</span>·量比1.80倍</div><div class="line">离20日均线上方3.11个点·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">7. 中海油服 601808 <a href="https://gp.leetap.com/stock/601808" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘13.03元·<span class="red" style="font-weight:700">涨了2.20个点</span>·量比1.43倍</div><div class="line">离20日均线上方4.57个点·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div><div class="card"><div class="name">8. 陕西能源 001286 <a href="https://gp.leetap.com/stock/001286" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #2563eb;border-radius:999px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none">日K图</a></div><div class="line">收盘10.03元·<span class="red" style="font-weight:700">涨了2.45个点</span>·量比1.47倍</div><div class="line">离20日均线上方2.37个点·突破近5日平台</div><div class="muted">影子观察·不买入·不打分</div></div>
+<details><summary>选股条件</summary>
+<div class="line">主板00/60开头·排除ST和退市整理</div>
+<div class="line">收盘价不超过20元·上市至少120个交易日</div>
+<div class="line">MA5大于MA10·MA20走平或向上</div>
+<div class="line">收盘在MA20上方·乖离不超过6个点</div>
+<div class="line">当日涨幅2到6个点·量比1.2到2.5倍</div>
+<div class="line">收盘在当日振幅顶部25以内</div>
+<div class="line">近10日没有涨停</div>
+<div class="line">优先：前5日均量小于前10日均量0.8倍</div>
+<div class="line">其次缩量后首次放量·MA5拐头·突破近5日平台·收盘靠最高</div>
+</details>
+<details><summary>买入和卖出规则（影子记录用）</summary>
+<div class="line">次日开盘低开1个点到高开2个点之间才考虑</div>
+<div class="line">高开超过2个点不追·低开超过1个点先观察</div>
+<div class="line">亏4个点止损·赚6到8个点分批止盈</div>
+<div class="line">跌破MA5且放量退出·买入3天无明显上涨时间止损</div>
+</details>
+<div class="muted">焕新版是影子模型，只观察记录，不买入、不打分。</div>
+</section>
 <div class="muted" style="text-align:center;margin:18px 0 70px">生成2026-12-23 15:11·V8.8中和版热度2.25·15:15收盘复核版close1510·收盘价全天量·竞价未开始·不构成买入建议</div>
 </div>
 
@@ -120,6 +146,7 @@ summary::marker{color:#2563eb}
 <button type="button" data-go="home:sec-list">今日名单</button>
 <button type="button" data-go="model:sec-params">V8.8参数</button>
 <button type="button" data-go="model:sec-backtest">回测数据</button>
+<button type="button" data-go="huanxin:page-huanxin">焕新版</button>
 </nav>
 
 <script>
@@ -229,12 +256,15 @@ window.addEventListener("orientationchange",fitConclusion);
 function showTab(t){
   document.getElementById("page-home").hidden=t!=="home";
   document.getElementById("page-model").hidden=t!=="model";
+  document.getElementById("page-huanxin").hidden=t!=="huanxin";
   document.getElementById("tab-home").className=t==="home"?"on":"";
   document.getElementById("tab-model").className=t==="model"?"on":"";
+  document.getElementById("tab-huanxin").className=t==="huanxin"?"on":"";
   if(t==="home")fitConclusion();
 }
 document.getElementById("tab-home").onclick=function(){showTab("home");window.scrollTo(0,0);};
 document.getElementById("tab-model").onclick=function(){showTab("model");window.scrollTo(0,0);};
+document.getElementById("tab-huanxin").onclick=function(){showTab("huanxin");window.scrollTo(0,0);};
 document.querySelectorAll("[data-go]").forEach(function(b){
   b.onclick=function(){
     var p=b.getAttribute("data-go").split(":");showTab(p[0]);
